@@ -1,5 +1,7 @@
 import { Minus, Plus, ShoppingCart, Trash2, X } from "lucide-react";
 
+import { useNavigate } from "react-router-dom";
+
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import {
@@ -19,6 +21,8 @@ export function CartSheet() {
 
   const count = totalItems();
   const total = totalPrice();
+
+  const navigate = useNavigate();
 
   return (
     <Sheet>
@@ -128,7 +132,11 @@ export function CartSheet() {
                   S/ {total.toFixed(2)}
                 </span>
               </div>
-              <Button className="w-full" size="lg">
+              <Button
+                className="w-full"
+                size="lg"
+                onClick={() => navigate("/checkout")}
+                >
                 Proceder al pago
               </Button>
             </div>
