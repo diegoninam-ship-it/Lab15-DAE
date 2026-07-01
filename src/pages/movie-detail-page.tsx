@@ -1,5 +1,9 @@
 import { useParams, Link } from "react-router-dom";
 
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { useCartStore } from "@/store/cart-store";
+
 import PageContainer from "@/components/layout/page-container";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
@@ -10,6 +14,15 @@ import { getBackdropUrl, getPosterUrl } from "@/lib/image-utils";
 export function MovieDetailPage() {
   const { movieId } = useParams<{ movieId: string }>();
   const { data: movie, isLoading, isError } = useMovieDetail(Number(movieId));
+  const addItem = useCartStore((state) => state.addItem);
+  const [added, setAdded] = useState(false);
+
+  const handleAddToCart = () => {
+    if (!movie) return;
+    addItem(movie);
+    setAdded(true);
+    setTimeout(() => setAdded(false), 2000);
+  };
 
   if (isError) {
     return (
@@ -106,6 +119,10 @@ export function MovieDetailPage() {
                 <p className="max-w-[65ch] text-base leading-relaxed text-muted-foreground">
                   {movie?.overview || "Sin descripción disponible."}
                 </p>
+
+                <Button onClick={handleAddToCart} className="mt-6" size="lg">
+                  {added ? "Agregado ✓" : "Comprar ticket"}
+                </Button>
               </>
             )}
           </div>
